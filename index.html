@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Power Platform Project Configuration</title>
+  <link rel="stylesheet" href="font.css">
+</head>
+<body>
+
+<h1>Power Platform Project Configuration</h1>
+
+<!-- ================= MAIN TABS ================= -->
+<div class="tabs">
+  <div class="tab active" onclick="showMainTab('template', this)">
+    Project Template
+  </div>
+  <div class="tab" onclick="showMainTab('env', this)">
+    Environments
+  </div>
+  <div class="tab" onclick="showMainTab('pipe-env', this)">
+    Pipeline Environments
+  </div>
+  <div class="tab" onclick="showMainTab('pipelines', this)">
+    Pipelines
+  </div>
+</div>
+
+<!-- ================= PROJECT TEMPLATE ================= -->
+<div id="template" class="panel active">
+
+  <div class="section-title">Project Template</div>
+
+  <div class="form-grid">
+    <label>App Name *</label>
+    <input
+      placeholder="Products"
+      oninput="projectTemplate.appName=this.value">
+
+    <label>Prefix</label>
+    <input value="DSK" readonly>
+
+    <label>Dev Security Group</label>
+    <input oninput="projectTemplate.securityGroups.dev=this.value">
+
+    <label>Test Security Group</label>
+    <input oninput="projectTemplate.securityGroups.test=this.value">
+
+    <label>Prod Security Group</label>
+    <input oninput="projectTemplate.securityGroups.prod=this.value">
+
+    <label>Dynamics 365 on Dev</label>
+    <select oninput="projectTemplate.dynamics365.dev=this.value==='Yes'">
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+
+    <label>Dynamics 365 on Test</label>
+    <select oninput="projectTemplate.dynamics365.test=this.value==='Yes'">
+      <option>No</option>
+      <option>Yes</option>
+    </select>
+
+    <label>Dynamics 365 on Prod</label>
+    <select oninput="projectTemplate.dynamics365.prod=this.value==='Yes'">
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+  </div>
+
+  <button class="save-btn" onclick="generateEnvironmentsFromTemplate()">
+    Generate Environments
+  </button>
+
+</div>
+
+<!-- ================= ENVIRONMENTS ================= -->
+<div id="env" class="panel">
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchEnvironment('dev', this)">Dev</div>
+    <div class="sub-tab" onclick="switchEnvironment('test', this)">Test</div>
+    <div class="sub-tab" onclick="switchEnvironment('prod', this)">Prod</div>
+  </div>
+
+  <div class="secondary-actions" style="margin-bottom: 12px;">
+    <button class="secondary-btn" onclick="promoteEnvironment('dev','test')">
+      Copy Dev → Test
+    </button>
+    <button class="secondary-btn" onclick="promoteEnvironment('test','prod')">
+      Copy Test → Prod
+    </button>
+  </div>
+
+  <div class="form-grid">
+    <div class="section-title">Environment Details</div>
+
+    <label>Name *</label>
+    <input id="envName" oninput="data.environments[currentEnv].details.name=this.value">
+
+    <label>Managed</label>
+    <select id="envManaged">
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+
+    <label>Group</label>
+    <input id="envGroup">
+
+    <label>Region *</label>
+    <select id="envRegion">
+      <option value="">-- select --</option>
+      <option>Europe</option>
+      <option>US</option>
+    </select>
+
+    <label>Get new features early</label>
+    <select id="envPreview">
+      <option>No</option>
+      <option>Yes</option>
+    </select>
+
+    <label>Type *</label>
+    <select id="envType">
+      <option value="">-- select --</option>
+      <option>Sandbox</option>
+      <option>Development</option>
+      <option>Test</option>
+      <option>Production</option>
+    </select>
+
+    <label>Purpose</label>
+    <textarea id="envPurpose"></textarea>
+
+    <label>Dataverse</label>
+    <input value="Added (no option to remove)" readonly>
+
+    <label>Pay-as-you-go with Azure</label>
+    <select id="envPayg">
+      <option>No</option>
+      <option>Yes</option>
+    </select>
+
+    <label>Language</label>
+    <input value="English" readonly>
+
+    <label>Currency</label>
+    <input value="EUR (€)" readonly>
+
+    <label>Security group</label>
+    <input id="envSecGroup">
+
+    <label>URL *</label>
+    <input id="envUrl">
+
+    <label>Dynamics365 apps enabled</label>
+    <select id="envD365">
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+
+    <label>Automatically deploy demo apps</label>
+    <select id="envDemoApps">
+      <option>None</option>
+      <option>All</option>
+      <option>Selected</option>
+    </select>
+  </div>
+
+  <div class="section-title">Teams</div>
+  <div id="teamsContainer"></div>
+
+  <button class="secondary-btn" onclick="addTeam()">+ Add Team</button>
+  <button class="save-btn" onclick="previewData()">Preview data</button>
+</div>
+
+<!-- ================= PIPELINE ENVIRONMENTS ================= -->
+<div id="pipe-env" class="panel">
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchPipeEnv('dev', this)">Dev</div>
+    <div class="sub-tab" onclick="switchPipeEnv('test', this)">Test</div>
+    <div class="sub-tab" onclick="switchPipeEnv('prod', this)">Prod</div>
+  </div>
+
+  <div class="secondary-actions" style="margin-bottom: 12px;">
+    <button class="secondary-btn" onclick="promotePipelineEnvs('dev','test')">
+      Copy Dev → Test
+    </button>
+    <button class="secondary-btn" onclick="promotePipelineEnvs('test','prod')">
+      Copy Test → Prod
+    </button>
+  </div>
+
+  <div class="section-title">Pipeline Environments</div>
+  <div id="pipeEnvContainer"></div>
+
+  <button class="secondary-btn" onclick="addPipelineEnv()">
+    + Add Pipeline Environment
+  </button>
+  <button class="save-btn" onclick="previewData()">Preview data</button>
+</div>
+
+<!-- ================= PIPELINES ================= -->
+<div id="pipelines" class="panel">
+
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="switchPipeline('dev', this)">Dev</div>
+    <div class="sub-tab" onclick="switchPipeline('test', this)">Test</div>
+    <div class="sub-tab" onclick="switchPipeline('prod', this)">Prod</div>
+  </div>
+
+  <div class="secondary-actions" style="margin-bottom: 12px;">
+    <button class="secondary-btn" onclick="promotePipelines('dev','test')">
+      Copy Dev → Test
+    </button>
+    <button class="secondary-btn" onclick="promotePipelines('test','prod')">
+      Copy Test → Prod
+    </button>
+  </div>
+
+  <div class="section-title">Pipelines</div>
+  <div id="pipelinesContainer"></div>
+
+  <button class="secondary-btn" onclick="addPipeline()">+ Add Pipeline</button>
+  <button class="save-btn" onclick="previewData()">Preview data</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

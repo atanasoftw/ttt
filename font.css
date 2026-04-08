@@ -1,0 +1,124 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 16px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  background: #e6e6e6;
+  margin-right: 4px;
+  border-radius: 4px 4px 0 0;
+}
+
+.tab.active {
+  background: #2e7d32;
+  color: #fff;
+}
+
+/* Panels */
+.panel {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  border-radius: 4px;
+  min-height: 520px;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* Sub-tabs */
+.sub-tabs {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.sub-tab {
+  padding: 6px 14px;
+  background: #e0e0e0;
+  margin-right: 6px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.sub-tab.active {
+  background: #1976d2;
+  color: #fff;
+}
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 12px 20px;
+  max-width: 900px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  height: 32px;
+  border: 1px solid #888;
+}
+
+textarea {
+  min-height: 80px;
+}
+
+/* Section title */
+.section-title {
+  grid-column: 1 / -1;
+  margin: 20px 0 10px;
+  padding: 6px 10px;
+  background: #e8f5e9;
+  font-weight: 700;
+  border-left: 4px solid #2e7d32;
+}
+
+/* Buttons */
+.save-btn {
+  margin-top: 20px;
+  padding: 8px 18px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+/* Team cards */
+.team-card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-top: 10px;
+  background: #fafafa;
+}
